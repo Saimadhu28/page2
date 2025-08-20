@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Communications and Networks - Module 1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+        }
+
+        .slideshow-container {
+            max-width: 1000px;
+            width: 95%;
+            position: relative;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            overflow: hidden;
+            min-height: 600px;
+        }
+
+        .slide {
+            display: none;
+            padding: 40px;
+            text-align: left;
+            min-height: 600px;
+            position: relative;
+            animation: slideIn 0.5s ease-in-out;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide h1 {
+            color: #1e3c72;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            text-align: center;
+            border-bottom: 3px solid #2a5298;
+            padding-bottom: 15px;
+        }
+
+        .slide h2 {
+            color: #2a5298;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            margin-top: 25px;
+        }
+
+        .slide h3 {
+            color: #34495e;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            margin-top: 20px;
+        }
+
+        .slide p, .slide li {
+            color: #555;
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .slide ul {
+            margin: 15px 0;
+            padding-left: 25px;
+        }
+
+        .slide li {
+            margin: 8px 0;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #2a5298;
+        }
+
+        .formula {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            text-align: center;
+            margin: 15px 0;
+            border: 2px solid #e9ecef;
+        }
+
+        .diagram {
+            background: #f8f9fa;
+            border: 2px dashed #2a5298;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            font-style: italic;
+            color: #666;
+        }
+
+        .navigation {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            min-width: 90px;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .slide-counter {
+            background: rgba(255,255,255,0.9);
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+            color: #1e3c72;
+            margin: 0 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            font-size: 14px;
+        }
+
+        .slide-indicators {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            max-width: 200px;
+        }
+
+        .indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(30, 60, 114, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator.active {
+            background: #1e3c72;
+            transform: scale(1.3);
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 20px 0;
+        }
+
+        .characteristics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .char-box {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .topology-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .topology-box {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .layer-stack {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px;
+            margin: 3px 0;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .slideshow-container {
+                width: 98%;
+                margin: 10px;
+            }
+            
+            .slide {
+                padding: 25px 20px 60px 20px;
+                min-height: 500px;
+            }
+            
+            .slide h1 {
+                font-size: 1.8em;
+            }
+            
+            .two-column {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .characteristics-grid,
+            .topology-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-btn {
+                padding: 8px 12px;
+                font-size: 12px;
+                min-width: 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slideshow-container">
+        <div class="slide-indicators">
+            <div class="indicator active" onclick="goToSlide(0)" title="Title"></div>
+            <div class="indicator" onclick="goToSlide(1)" title="Introduction"></div>
+            <div class="indicator" onclick="goToSlide(2)" title="Components"></div>
+            <div class="indicator" onclick="goToSlide(3)" title="Data Representation"></div>
+            <div class="indicator" onclick="goToSlide(4)" title="Data Flow"></div>
+            <div class="indicator" onclick="goToSlide(5)" title="Networks Intro"></div>
+            <div class="indicator" onclick="goToSlide(6)" title="Network Criteria"></div>
+            <div class="indicator" onclick="goToSlide(7)" title="Connection Types"></div>
+            <div class="indicator" onclick="goToSlide(8)" title="Topologies"></div>
+            <div class="indicator" onclick="goToSlide(9)" title="Mesh & Star"></div>
+            <div class="indicator" onclick="goToSlide(10)" title="Bus & Ring"></div>
+            <div class="indicator" onclick="goToSlide(11)" title="Network Categories"></div>
+            <div class="indicator" onclick="goToSlide(12)" title="Protocols"></div>
+            <div class="indicator" onclick="goToSlide(13)" title="Standards"></div>
+            <div class="indicator" onclick="goToSlide(14)" title="OSI Model"></div>
+            <div class="indicator" onclick="goToSlide(15)" title="OSI Layers 1-2"></div>
+            <div class="indicator" onclick="goToSlide(16)" title="OSI Layers 3-4"></div>
+            <div class="indicator" onclick="goToSlide(17)" title="OSI Layers 5-7"></div>
+            <div class="indicator" onclick="goToSlide(18)" title="TCP/IP"></div>
+            <div class="indicator" onclick="goToSlide(19)" title="Addressing"></div>
+            <div class="indicator" onclick="goToSlide(20)" title="Summary"></div>
+        </div>
+
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <h1>Data Communications and Networks</h1>
+            <div style="text-align: center; margin: 50px 0;">
+                <h2 style="color: #2a5298; margin-bottom: 30px;">Module 1</h2>
+                <div class="highlight">
+                    <h3>Topics Covered:</h3>
+                    <ul style="text-align: left; max-width: 600px; margin: 0 auto;">
+                        <li>Introduction to Data Communications</li>
+                        <li>Network Components and Data Flow</li>
+                        <li>Network Topologies and Architectures</li>
+                        <li>Protocols and Standards</li>
+                        <li>OSI Reference Model</li>
+                        <li>TCP/IP Protocol Suite</li>
+                        <li>Addressing in Networks</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Introduction to Data Communications -->
+        <div class="slide">
+            <h1>1.1 Data Communications</h1>
+            
+            <h2>Definition</h2>
+            <div class="highlight">
+                <p><strong>Data Communications:</strong> The exchange of data between two devices via some form of transmission medium such as a wire cable.</p>
+            </div>
+
+            <h2>Evolution</h2>
+            <p>Computer networks emerged from the convergence of two key technologies:</p>
+            <div class="two-column">
+                <div>
+                    <h3>🖥️ Computer Technology</h3>
+                    <p>Processing and storage capabilities</p>
+                </div>
+                <div>
+                    <h3>📡 Communication Technology</h3>
+                    <p>Data transmission capabilities</p>
+                </div>
+            </div>
+
+            <div class="diagram">
+                Computer + Communication = Computer Networks<br>
+                (Integrated system for transmitting all types of data)
+            </div>
+
+            <h2>Key Concepts</h2>
+            <ul>
+                <li><strong>Autonomous computers:</strong> Can function independently but exchange information</li>
+                <li><strong>No fundamental difference</strong> between data, voice, and video communications</li>
+                <li>Data refers to information in any agreed-upon form</li>
+            </ul>
+        </div>
+
+        <!-- Slide 3: Components of Data Communication -->
+        <div class="slide">
+            <h1>1.2 Components of Data Communication</h1>
+            
+            <div class="diagram">
+                Message → Sender → Medium → Receiver ← Protocol
+            </div>
+
+            <h2>Five Essential Components:</h2>
+            
+            <div class="characteristics-grid">
+                <div class="char-box">
+                    <h3>📄 Message</h3>
+                    <p>Information to be communicated (text, numbers, pictures, audio, video)</p>
+                </div>
+                <div class="char-box">
+                    <h3>📤 Sender</h3>
+                    <p>Device that sends data (computer, workstation, phone, camera)</p>
+                </div>
+                <div class="char-box">
+                    <h3>📥 Receiver</h3>
+                    <p>Device that receives message (computer, workstation, phone, TV)</p>
+                </div>
+                <div class="char-box">
+                    <h3>🔗 Transmission Medium</h3>
+                    <p>Physical path (twisted-pair, coaxial, fiber-optic, radio waves)</p>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <h3>📋 Protocol</h3>
+                <p><strong>Most Important:</strong> Set of rules governing data communications. Represents agreement between communicating devices. Without protocol, devices may be connected but not communicating!</p>
+            </div>
+
+            <h2>System Effectiveness Depends On:</h2>
+            <ul>
+                <li><strong>Delivery:</strong> Data reaches correct destination</li>
+                <li><strong>Accuracy:</strong> Data delivered without alteration</li>
+                <li><strong>Timeliness:</strong> Data delivered when needed</li>
+                <li><strong>Jitter:</strong> Minimal variation in packet arrival time</li>
+            </ul>
+        </div>
+
+        <!-- Slide 4: Data Representation -->
+        <div class="slide">
+            <h1>1.3 Data Representation</h1>
+            
+            <p>Information comes in different forms, all represented as bit patterns (0s and 1s):</p>
+
+            <h2>📝 Text</h2>
+            <ul>
+                <li>Represented as bit patterns using coding systems</li>
+                <li><strong>Unicode:</strong> 32 bits per symbol (current standard)</li>
+                <li><strong>ASCII:</strong> First 127 characters in Unicode (Basic Latin)</li>
+            </ul>
+
+            <h2>🔢 Numbers</h2>
+            <ul>
+                <li>Directly converted to binary (not using ASCII)</li>
+                <li>Simplifies mathematical operations</li>
+            </ul>
+
+            <h2>🖼️ Images</h2>
+            <ul>
+                <li>Composed of matrix of pixels (picture elements)</li>
+                <li>Resolution determines pixel count and memory needs</li>
+                <li>Each pixel assigned a bit pattern</li>
+                <li>Example: Black & white image needs only 1 bit per pixel</li>
+            </ul>
+
+            <h2>🎵 Audio</h2>
+            <ul>
+                <li>Continuous signal (not discrete)</li>
+                <li>Microphone converts to electric signal</li>
+                <li>Must be digitized for transmission</li>
+            </ul>
+
+            <h2>🎬 Video</h2>
+            <ul>
+                <li>Can be continuous (TV camera) or discrete (sequence of images)</li>
+                <li>Combination of images arranged to convey motion</li>
+            </ul>
+        </div>
+
+        <!-- Slide 5: Data Flow -->
+        <div class="slide">
+            <h1>1.4 Data Flow</h1>
+            
+            <p>Communication between devices can occur in three modes:</p>
+
+            <div class="topology-grid">
+                <div class="topology-box">
+                    <h3>📡 Simplex</h3>
+                    <div class="diagram">A ----→ B</div>
+                    <p>One-way communication only</p>
+                    <p><strong>Examples:</strong> Keyboard, monitor</p>
+                    <p><strong>Advantage:</strong> Uses entire channel capacity</p>
+                </div>
+
+                <div class="topology-box">
+                    <h3>📻 Half-Duplex</h3>
+                    <div class="diagram">A ←---→ B<br>(not simultaneous)</div>
+                    <p>Both directions, but not simultaneously</p>
+                    <p><strong>Examples:</strong> Walkie-talkies, CB radios</p>
+                    <p><strong>Analogy:</strong> One-lane road with alternating traffic</p>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <h3>☎️ Full-Duplex (Duplex)</h3>
+                <div class="diagram">A ←----→ B<br>(simultaneous)</div>
+                <p><strong>Both directions simultaneously</strong></p>
+                <p><strong>Example:</strong> Telephone network</p>
+                <p><strong>Requirements:</strong></p>
+                <ul>
+                    <li>Two separate transmission paths, OR</li>
+                    <li>Channel capacity divided between directions</li>
+                </ul>
+                <p><strong>Analogy:</strong> Two-way street with traffic in both directions</p>
+            </div>
+
+            <h2>Mode Selection Criteria:</h2>
+            <ul>
+                <li><strong>Simplex:</strong> When communication is only needed in one direction</li>
+                <li><strong>Half-Duplex:</strong> When bidirectional communication isn't needed simultaneously</li>
+                <li><strong>Full-Duplex:</strong> When continuous bidirectional communication is required</li>
+            </ul>
+        </div>
+
+        <!-- Slide 6: Networks Introduction -->
+        <div class="slide">
+            <h1>2. Networks</h1>
+            
+            <div class="highlight">
+                <p><strong>Network Definition:</strong> A set of devices (nodes) connected by communication links</p>
+            </div>
+
+            <h2>🖥️ What is a Node?</h2>
+            <p>A node can be:</p>
+            <ul>
+                <li>Computer</li>
+                <li>Printer</li>
+                <li>Any device capable of sending/receiving data</li>
+            </ul>
+
+            <h2>⚡ Distributed Processing</h2>
+            <div class="two-column">
+                <div>
+                    <h3>Traditional Approach</h3>
+                    <ul>
+                        <li>One large machine</li>
+                        <li>Handles all processing</li>
+                        <li>Single point of failure</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Distributed Approach</h3>
+                    <ul>
+                        <li>Multiple computers</li>
+                        <li>Task divided among machines</li>
+                        <li>Each handles a subset</li>
+                        <li>Improved reliability</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="diagram">
+                Distributed Processing: Task Division<br>
+                Large Task → Subtask 1 + Subtask 2 + Subtask 3<br>
+                ↓<br>
+                Computer A + Computer B + Computer C
+            </div>
+
+            <h2>Benefits of Networks</h2>
+            <ul>
+                <li>Resource sharing (hardware and software)</li>
+                <li>Information exchange</li>
+                <li>Improved reliability through redundancy</li>
+                <li>Cost-effective computing</li>
+                <li>Enhanced communication capabilities</li>
+            </ul>
+        </div>
+
+        <!-- Slide 7: Network Criteria -->
+        <div class="slide">
+            <h1>2.2 Network Criteria</h1>
+            
+            <p>A network must meet certain criteria to be effective:</p>
+
+            <div class="characteristics-grid">
+                <div class="char-box">
+                    <h3>🚀 Performance</h3>
+                    <p>Speed and efficiency of data transmission</p>
+                </div>
+                <div class="char-box">
+                    <h3>🛡️ Reliability</h3>
+                    <p>Consistent and dependable operation</p>
+                </div>
+                <div class="char-box">
+                    <h3>🔒 Security</h3>
+                    <p>Protection of data and resources</p>
+                </div>
+                <div class="char-box">
+                    <h3>💰 Cost-Effectiveness</h3>
+                    <p>Balance of features vs. expense</p>
+                </div>
+            </div>
+
+            <h2>📊 Performance Metrics</h2>
+            <div class="two-column">
+                <div>
+                    <h3>Time-based Measurements:</h3>
+                    <ul>
+                        <li><strong>Transit Time:</strong> Message travel time</li>
+                        <li><strong>Response Time:</strong> Inquiry to response time</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Capacity Measurements:</h3>
+                    <ul>
+                        <li><strong>Throughput:</strong> Data volume per time</li>
+                        <li><strong>Delay:</strong> Time lag in transmission</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2>🔧 Performance Factors</h2>
+            <ul>
+                <li>Number of users</li>
+                <li>Type of transmission medium</li>
+                <li>Hardware capabilities</li>
+                <li>Software efficiency</li>
+            </ul>
+
+            <h2>🛡️ Reliability Measures</h2>
+            <ul>
+                <li>Frequency of failure</li>
+                <li>Recovery time from failures</li>
+                <li>Network robustness in disasters</li>
+                <li>Accuracy of data delivery</li>
+            </ul>
+
+            <h2>🔐 Security Aspects</h2>
+            <ul>
+                <li>Protection from unauthorized access</li>
+                <li>Data damage prevention</li>
+                <li>Recovery policies and procedures</li>
+                <li>Breach response strategies</li>
+            </ul>
+        </div>
+
+        <!-- Slide 8: Connection Types -->
+        <div class="slide">
+            <h1>2.3.1 Types of Connection</h1>
+            
+            <p>Two devices must be connected to communicate. There are two connection types:</p>
+
+            <div class="two-column">
+                <div class="topology-box">
+                    <h3>🎯 Point-to-Point</h3>
+                    <div class="diagram">
+                        Device A ←------→ Device B<br>
+                        (Dedicated Link)
+                    </div>
+                    <h4>Characteristics:</h4>
+                    <ul>
+                        <li>Dedicated link between two devices</li>
+                        <li>Entire capacity reserved for them</li>
+                        <li>Can use wire, cable, microwave, satellite</li>
+                    </ul>
+                    <h4>Example:</h4>
+                    <p>TV remote control to television</p>
+                </div>
+
+                <div class="topology-box">
+                    <h3>🌐 Multipoint (Multidrop)</h3>
+                    <div class="diagram">
+                        Device A<br>
+                        ↓<br>
+                        ←→ Link ←→<br>
+                        ↑ ↓<br>
+                        Device B Device C
+                    </div>
+                    <h4>Characteristics:</h4>
+                    <ul>
+                        <li>More than two devices share single link</li>
+                        <li>Channel capacity is shared</li>
+                        <li>Can be spatial or temporal sharing</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2>📡 Sharing Methods in Multipoint</h2>
+            <div class="highlight">
+                <h3>Spatially Shared Connection</h3>
+                <p>Several devices use the link simultaneously</p>
+                
+                <h3>Time-Shared Connection</h3>
+                <p>Users take turns using the link</p>
+            </div>
+
+            <h2>🤔 When to Use Each Type?</h2>
+            <ul>
+                <li><strong>Point-to-Point:</strong> When dedicated bandwidth is needed, high security required</li>
+                <li><strong>Multipoint:</strong> When cost-effectiveness is important, multiple devices in same area</li>
+            </ul>
+        </div>
+
+        <!-- Slide 9: Physical Topologies -->
+        <div class="slide">
+            <h1>2.3.2 Physical Topology</h1>
+            
+            <div class="highlight">
+                <p><strong>Physical Topology:</strong> The geometric arrangement of devices and links in a network</p>
+            </div>
+
+            <h2>🌟 Four Basic Topologies</h2>
+            
+            <div class="topology-grid">
+                <div class="topology-box">
+                    <h3>🕸️ Mesh</h3>
+                    <div class="diagram">Every device connected to every other device</div>
+                    <p><strong>Links needed:</strong> n(n-1)/2 for n nodes</p>
+                </div>
+
+                <div class="topology-box">
+                    <h3>⭐ Star</h3>
+                    <div class="diagram">All devices connected to central hub</div>
+                    <p><strong>Control:</strong> Centralized through hub</p>
+                </div>
+
+                <div class="topology-box">
+                    <h3>🚌 Bus</h3>
+                    <div class="diagram">All devices connected to single backbone</div>
+                    <p><strong>Sharing:</strong> Multipoint connection</p>
+                </div>
+
+                <div class="topology-box">
+                    <h3>💍 Ring</h3>
+                    <div class="diagram">Each device connected to two neighbors</div>
+                    <p><strong>Data flow:</strong> Unidirectional around ring</p>
+                </div>
+            </div>
+
+            <h2>🔗 Key Concepts</h2>
+            <ul>
+                <li><strong>Link:</strong> Communication pathway between devices</li>
+                <li><strong>Node:</strong> Connection point in network</li>
+                <li><strong>Topology:</strong> Geometric representation of relationships</li>
+            </ul>
+
+            <h2>🔄 Hybrid Topologies</h2>
+            <div class="diagram">
+                Networks can combine multiple topologies<br>
+                Example: Star topology with bus branches
+            </div>
+        </div>
+
+        <!-- Slide 10: Mesh and Star Topologies -->
+        <div class="slide">
+            <h1>Mesh and Star Topologies</h1>
+            
+            <div class="two-column">
+                <div>
+                    <h2>🕸️ Mesh Topology</h2>
+                    <div class="diagram">
+                        Every device has dedicated<br>
+                        point-to-point links to all others
+                    </div>
+                    
+                    <h3>✅ Advantages:</h3>
+                    <ul>
+                        <li>Dedicated links eliminate traffic problems</li>
+                        <li>Robust - one link failure doesn't affect system</li>
+                        <li>Privacy and security</li>
+                        <li>Easy fault identification</li>
+                    </ul>
+                    
+                    <h3>❌ Disadvantages:</h3>
+                    <ul>
+                        <li>Extensive cabling required</li>
+                        <li>Difficult installation</li>
+                        <li>Expensive hardware (I/O ports)</li>
+                        <li>Space limitations</li>
+                    </ul>
+
+                    <div class="formula">
+                        For n nodes:<br>
+                        Links needed = n(n-1)/2<br>
+                        I/O ports per device = n-1
+                    </div>
+                </div>
+
+                <div>
+                    <h2>⭐ Star Topology</h2>
+                    <div class="diagram">
+                        Each device connected only<br>
+                        to central hub/controller
+                    </div>
+                    
+                    <h3>✅ Advantages:</h3>
+                    <ul>
+                        <li>Less expensive than mesh</li>
+                        <li>Easy installation and reconfiguration</li>
+                        <li>Robust - link failure affects only that device</li>
+                        <li>Easy fault isolation</li>
+                    </ul>
+                    
+                    <h3>❌ Disadvantages:</h3>
+                    <ul>
+                        <li>Hub dependency - single point of failure</li>
+                        <li>May require more cable than other topologies</li>
+                        <li>Hub becomes bottleneck</li>
+                    </ul>
+
+                    <div class="highlight">
+                        <h4>Hub Functions:</h4>
+                        <p>Acts as exchange - receives data from one device and relays to another</p>
+                    </div>
+                </div>
+            </div>
+
+            <h2>🎯 Usage Recommendations</h2>
+            <ul>
+                <li><strong>Mesh:</strong> Critical networks, backbone connections, high-security applications</li>
+                <li><strong>Star:</strong> LANs, office networks, where centralized control is beneficial</li>
+            </ul>
+        </div>
+
+        <!-- Slide 11: Bus and Ring Topologies -->
+        <div class="slide">
+            <h1>Bus and Ring Topologies</h1>
+            
+            <div class="two-column">
+                <div>
+                    <h2>🚌 Bus Topology</h2>
+                    <div class="diagram">
+                        One backbone cable<br>
+                        Devices connected via drop lines and taps
+                    </div>
+                    
+                    <h3>Key Components:</h3>
+                    <ul>
+                        <li><strong>Backbone:</strong> Main cable</li>
+                        <li><strong>Drop line:</strong> Connection to device</li>
+                        <li><strong>Tap:</strong> Connector to backbone</li>
+                    </ul>
+                    
+                    <h3>✅ Advantages:</h3>
+                    <ul>
+                        <li>Easy installation</li>
+                        <li>Uses less cabling than mesh/star</li>
+                        <li>Efficient cable routing</li>
+                    </ul>
+                    
+                    <h3>❌ Disadvantages:</h3>
+                    <ul>
+                        <li>Signal weakens over distance</li>
+                        <li>Limited number of taps</li>
+                        <li>Difficult fault isolation</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2>💍 Ring Topology</h2>
+                    <div class="diagram">
+                        Each device connected to<br>
+                        two neighbors in ring formation
+                    </div>
+                    
+                    <h3>Characteristics:</h3>
+                    <ul>
+                        <li>Signal travels in one direction</li>
+                        <li>Each device acts as repeater</li>
+                        <li>Regenerates signal before forwarding</li>
+                    </ul>
+                    
+                    <h3>✅ Advantages:</h3>
+                    <ul>
+                        <li>Easy installation and reconfiguration</li>
+                        <li>Simple fault isolation</li>
+                        <li>Only two connections per device</li>
+                    </ul>
+                    
+                    <h3>❌ Disadvantages:</h3>
+                    <ul>
+                        <li>Break in ring affects entire network</li>
+                        <li>Difficult to troubleshoot</li>
+                        <li>Adding/removing devices affects network</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2>🔄 Signal Flow</h2>
+            <div class="highlight">
+                <p><strong>Bus:</strong> Signal broadcast to all devices simultaneously</p>
+                <p><strong>Ring:</strong> Signal passed from device to device until it reaches destination</p>
+            </div>
+        </div>
+
+        <!-- Slide 12: Network Categories -->
+        <div class="slide">
+            <h1>2.5 Categories of Networks</h1>
+            
+            <p>Networks are classified based on size, transmission media, and topology:</p>
+
+            <div class="characteristics-grid">
+                <div class="char-box">
+                    <h3>🏢 LAN</h3>
+                    <p>Local Area Network</p>
+                </div>
+                <div class="char-box">
+                    <h3>🏙️ MAN</h3>
+                    <p>Metropolitan Area Network</p>
+                </div>
+                <div class="char-box">
+                    <h3>🌍 WAN</h3>
+                    <p>Wide Area Network</p>
+                </div>
+                <div class="char-box">
+                    <h3>🔗 Internetwork</h3>
+                    <p>Interconnected Networks</p>
+                </div>
+            </div>
+
+            <h2>🏢 Local Area Network (LAN)</h2>
+            <ul>
+                <li><strong>Coverage:</strong> Single office, building, or campus (few kilometers)</li>
+                <li><strong>Ownership:</strong> Usually privately owned</li>
+                <li><strong>Purpose:</strong> Resource sharing and information exchange</li>
+                <li><strong>Characteristics:</strong> Restricted size, bounded transmission time</li>
+                <li><strong>Reliability:</strong> More reliable than MAN/WAN</li>
+            </ul>
+
+            <h2>🌍 Wide Area Network (WAN)</h2>
+            <ul>
+                <li><strong>Coverage:</strong> Large geographic areas (country, continent, world)</li>
+                <li><strong>Media:</strong> Public, leased, private communication devices</li>
+                <li><strong>Data Types:</strong> Data, voice, image, video</li>
+                <li><strong>Distance:</strong> Unlimited miles</li>
+            </ul>
+
+            <h2>🏙️ Metropolitan Area Network (MAN)</h2>
+            <ul>
+                <li><strong>Coverage:</strong> Town or city area</li>
+                <li><strong>Purpose:</strong> High-speed connectivity (usually Internet)</li>
+                <li><strong>Examples:</strong> DSL networks, Cable TV networks</li>
+            </ul>
+
+            <h2>🔗 Internetwork</h2>
+            <div class="highlight">
+                <p>When two or more networks are connected, they become an internetwork or internet. Modern networks are rarely isolated - they interconnect for broader communication capabilities.</p>
+            </div>
+        </div>
+
+        <!-- Slide 13: Protocols -->
+        <div class="slide">
+            <h1>3. Protocols and Standards</h1>
+            
+            <div class="highlight">
+                <p><strong>Protocol:</strong> A set of rules that govern data communications</p>
+            </div>
+
+            <h2>📋 Protocol Elements</h2>
+            <p>Protocols define three key aspects:</p>
+
+            <div class="characteristics-grid">
+                <div class="char-box">
+                    <h3>📝 Syntax</h3>
+                    <p>Structure or format of data</p>
+                    <p>Order of presentation</p>
+                </div>
+                <div class="char-box">
+                    <h3>🧠 Semantics</h3>
+                    <p>Meaning of each section</p>
+                    <p>Interpretation and actions</p>
+                </div>
+                <div class="char-box">
+                    <h3>⏰ Timing</h3>
+                    <p>When data should be sent</p>
+                    <p>How fast data can be sent</p>
+                </div>
+                <div class="char-box">
+                    <h3>🤝 Agreement</h3>
+                    <p>All parties must follow</p>
+                    <p>same protocol rules</p>
+                </div>
+            </div>
+
+            <h2>💭 Protocol Example</h2>
+            <div class="diagram">
+                Simple Protocol Structure:<br>
+                [8 bits: Sender Address] [8 bits: Receiver Address] [Remaining: Message]
+            </div>
+
+            <h2>⚡ Timing Considerations</h2>
+            <div class="highlight">
+                <p><strong>Speed Matching Problem:</strong></p>
+                <p>If sender produces data at 100 Mbps but receiver processes at 1 Mbps, transmission will overload the receiver and data will be lost.</p>
+            </div>
+
+            <h2>🎯 Why Protocols Matter</h2>
+            <ul>
+                <li>Enable communication between different systems</li>
+                <li>Ensure data integrity and delivery</li>
+                <li>Provide error detection and correction</li>
+                <li>Manage network traffic efficiently</li>
+                <li>Allow interoperability between vendors</li>
+            </ul>
+        </div>
+
+        <!-- Slide 14: Standards -->
+        <div class="slide">
+            <h1>3.2 Standards</h1>
+            
+            <div class="highlight">
+                <p><strong>Standards:</strong> Agreed-upon rules that provide guidelines for manufacturers, vendors, and service providers to ensure interconnectivity</p>
+            </div>
+
+            <h2>📚 Types of Standards</h2>
+            <div class="two-column">
+                <div class="topology-box">
+                    <h3>📖 De Facto Standards</h3>
+                    <p><strong>Meaning:</strong> "By fact" or "by convention"</p>
+                    <ul>
+                        <li>Not officially approved</li>
+                        <li>Adopted through widespread use</li>
+                        <li>Often established by manufacturers</li>
+                        <li>Market-driven acceptance</li>
+                    </ul>
+                </div>
+                <div class="topology-box">
+                    <h3>⚖️ De Jure Standards</h3>
+                    <p><strong>Meaning:</strong> "By law" or "by regulation"</p>
+                    <ul>
+                        <li>Officially legislated</li>
+                        <li>Approved by recognized bodies</li>
+                        <li>Formal standardization process</li>
+                        <li>Legal backing</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2>🏛️ Standards Organizations</h2>
+            <div class="characteristics-grid">
+                <div class="char-box">
+                    <h3>🌍 ISO</h3>
+                    <p>International Organization for Standardization</p>
+                </div>
+                <div class="char-box">
+                    <h3>📡 ITU-T</h3>
+                    <p>International Telecommunication Union</p>
+                </div>
+                <div class="char-box">
+                    <h3>🇺🇸 ANSI</h3>
+                    <p>American National Standards Institute</p>
+                </div>
+                <div class="char-box">
+                    <h3>⚡ IEEE</h3>
+                    <p>Institute of Electrical and Electronics Engineers</p>
+                </div>
+            </div>
+
+            <h2>🌐 Internet Standards Process</h2>
+            <div class="diagram">
+                Internet Draft → RFC (Request for Comment) → Internet Standard
+            </div>
+            <ul>
+                <li><strong>Internet Draft:</strong> Working document (6-month lifetime)</li>
+                <li><strong>RFC:</strong> Edited, numbered, publicly available</li>
+                <li><strong>Internet Standard:</strong> Thoroughly tested, widely adopted</li>
+            </ul>
+        </div>
+
+        <!-- Slide 15: OSI Model Introduction -->
+        <div class="slide">
+            <h1>4. The OSI Model</h1>
+            
+            <div class="highlight">
+                <p><strong>OSI Model:</strong> Open System Interconnection reference model - describes how information moves through a network from one application to another</p>
+            </div>
+
+            <h2>🏗️ Model Characteristics</h2>
+            <ul>
+                <li>Developed by ISO in 1984</li>
+                <li>Conceptual model with 7 layers</li>
+                <li>Each layer has specific network functions</li>
+                <li>Primary architectural model for inter-computer communications</li>
+            </ul>
+
+            <h2>📚 The Seven Layers</h2>
+            <div style="text-align: center; margin: 20px 0;">
+                <div class="layer-stack">7. Application Layer</div>
+                <div class="layer-stack">6. Presentation Layer</div>
+                <div class="layer-stack">5. Session Layer</div>
+                <div class="layer-stack">4. Transport Layer</div>
+                <div class="layer-stack">3. Network Layer</div>
+                <div class="layer-stack">2. Data Link Layer</div>
+                <div class="layer-stack">1. Physical Layer</div>
+            </div>
+
+            <h2>🎯 Layer Organization</h2>
+            <div class="characteristics-grid">
+                <div class="char-box">
+                    <h3>🔌 Network Support</h3>
+                    <p>Layers 1, 2, 3</p>
+                    <p>Physical aspects of data movement</p>
+                </div>
+                <div class="char-box">
+                    <h3>👥 User Support</h3>
+                    <p>Layers 5, 6, 7</p>
+                    <p>Interoperability among software systems</p>
+                </div>
+                <div class="char-box">
+                    <h3>🌉 Bridge Layer</h3>
+                    <p>Layer 4 (Transport)</p>
+                    <p>Links network and user support layers</p>
+                </div>
+                <div class="char-box">
+                    <h3>🔄 Implementation</h3>
+                    <p>Upper layers: Software</p>
+                    <p>Lower layers: Hardware + Software</p>
+                </div>
+            </div>
+
+            <h2>📦 Data Encapsulation</h2>
+            <div class="diagram">
+                Application Data → Add Headers/Trailers at each layer → Physical transmission → Remove Headers/Trailers at each layer → Application Data
+            </div>
+        </div>
+
+        <!-- Slide 16: OSI Layers 1-2 -->
+        <div class="slide">
+            <h1>OSI Layers 1-2: Physical and Data Link</h1>
+            
+            <div class="two-column">
+                <div>
+                    <h2>🔌 Physical Layer (Layer 1)</h2>
+                    <div class="highlight">
+                        <p><strong>Function:</strong> Transmit raw bit stream over physical medium</p>
+                    </div>
+                    
+                    <h3>Responsibilities:</h3>
+                    <ul>
+                        <li><strong>Physical characteristics:</strong> Interface and medium specs</li>
+                        <li><strong>Bit representation:</strong> How 0s and 1s are encoded</li>
+                        <li><strong>Data rate:</strong> Bits per second transmission</li>
+                        <li><strong>Synchronization:</strong> Sender-receiver clock sync</li>
+                        <li><strong>Line configuration:</strong> Point-to-point vs multipoint</li>
+                        <li><strong>Physical topology:</strong> How devices are connected</li>
+                        <li><strong>Transmission mode:</strong> Simplex, half-duplex, full-duplex</li>
+                    </ul>
+
+                    <div class="diagram">
+                        Bit Stream: 10110101<br>
+                        ↓<br>
+                        Electrical/Optical Signals
+                    </div>
+                </div>
+
+                <div>
+                    <h2>🔗 Data Link Layer (Layer 2)</h2>
+                    <div class="highlight">
+                        <p><strong>Function:</strong> Reliable link between adjacent nodes (hop-to-hop delivery)</p>
+                    </div>
+                    
+                    <h3>Responsibilities:</h3>
+                    <ul>
+                        <li><strong>Framing:</strong> Organize bits into frames</li>
+                        <li><strong>Physical addressing:</strong> Local addressing (MAC addresses)</li>
+                        <li><strong>Flow control:</strong> Match sender/receiver speeds</li>
+                        <li><strong>Error control:</strong> Detect and retransmit errors</li>
+                        <li><strong>Access control:</strong> Which device controls the link</li>
+                    </ul>
+
+                    <div class="diagram">
+                        Frame Structure:<br>
+                        [Header|Data|Trailer]<br>
+                        Contains: Addresses, Control, Error Check
+                    </div>
+
+                    <h3>🚚 Hop-to-Hop Delivery</h3>
+                    <p>Data Link manages delivery between directly connected nodes. For A→F path through B→E, requires 3 separate frame deliveries: A→B, B→E, E→F</p>
+                </div>
+            </div>
+
+            <h2>⚡ Key Differences</h2>
+            <ul>
+                <li><strong>Physical:</strong> Handles individual bits</li>
+                <li><strong>Data Link:</strong> Handles frames (groups of bits)</li>
+                <li><strong>Physical:</strong> No error detection</li>
+                <li><strong>Data Link:</strong> Error detection and correction</li>
+            </ul>
+        </div>
+
+        <!-- Slide 17: OSI Layers 3-4 -->
+        <div class="slide">
+            <h1>OSI Layers 3-4: Network and Transport</h1>
+            
+            <div class="two-column">
+                <div>
+                    <h2>🌐 Network Layer (Layer 3)</h2>
+                    <div class="highlight">
+                        <p><strong>Function:</strong> Source-to-destination delivery across multiple networks</p>
+                    </div>
+                    
+                    <h3>Responsibilities:</h3>
+                    <ul>
+                        <li><strong>Logical addressing:</strong> IP addresses for global identification</li>
+                        <li><strong>Routing:</strong> Path determination through internetwork</li>
+                        <li><strong>Packet forwarding:</strong> Send packets toward destination</li>
+                    </ul>
+
+                    <div class="diagram">
+                        End-to-End Delivery:<br>
+                        Source → Router1 → Router2 → Destination<br>
+                        (Network layer active at all points)
+                    </div>
+
+                    <h3>🎯 When Needed?</h3>
+                    <ul>
+                        <li>Systems on different networks</li>
+                        <li>Multiple networks to traverse</li>
+                        <li>Routing decisions required</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2>🚛 Transport Layer (Layer 4)</h2>
+                    <div class="highlight">
+                        <p><strong>Function:</strong> Process-to-process delivery of entire message</p>
+                    </div>
+                    
+                    <h3>Responsibilities:</h3>
+                    <ul>
+                        <li><strong>Service-point addressing:</strong> Port numbers for processes</li>
+                        <li><strong>Segmentation:</strong> Break message into segments</li>
+                        <li><strong>Reassembly:</strong> Reconstruct original message</li>
+                        <li><strong>Connection control:</strong> Connectionless vs connection-oriented</li>
+                        <li><strong>Flow control:</strong> End-to-end speed matching</li>
+                        <li><strong>Error control:</strong> Reliable process-to-process delivery</li>
+                    </ul>
+
+                    <div class="diagram">
+                        Process-to-Process:<br>
+                        Application A (Port 80)<br>
+                        ↓<br>
+                        Transport ensures reliable delivery<br>
+                        ↓<br>
+                        Application B (Port 80)
+                    </div>
+                </div>
+            </div>
+
+            <h2>🔄 Delivery Concepts</h2>
+            <div class="characteristics-grid">
+                <div class="char-box">
+                    <h3>Physical Layer</h3>
+                    <p>Bit-by-bit transmission</p>
+                </div>
+                <div class="char-box">
+                    <h3>Data Link Layer</h3>
+                    <p>Hop-to-hop delivery</p>
+                </div>
+                <div class="char-box">
+                    <h3>Network Layer</h3>
+                    <p>Host-to-host delivery</p>
+                </div>
+                <div class="char-box">
+                    <h3>Transport Layer</h3>
+                    <p>Process-to-process delivery</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 18: OSI Layers 5-7 -->
+        <div class="slide">
+            <h1>OSI Layers 5-7: Session, Presentation, Application</h1>
+            
+            <h2>🗣️ Session Layer (Layer 5)</h2>
+            <div class="highlight">
+                <p><strong>Function:</strong> Network dialog controller - establishes, maintains, and synchronizes communication sessions</p>
+            </div>
+            
+            <div class="two-column">
+                <div>
+                    <h3>Responsibilities:</h3>
+                    <ul>
+                        <li><strong>Dialog control:</strong> Half-duplex or full-duplex communication</li>
+                        <li><strong>Synchronization:</strong> Add checkpoints to data stream</li>
+                        <li><strong>Session management:</strong> Begin, maintain, end sessions</li>
+                    </ul>
+                    
+                    <div class="diagram">
+                        Checkpoint Example:<br>
+                        Pages 1-100 ✓<br>
+                        Pages 101-200 ✓<br>
+                        Pages 201-300 ❌<br>
+                        (Resend only 201-300)
+                    </div>
+                </div>
+                <div>
+                    <h2>🎨 Presentation Layer (Layer 6)</h2>
+                    <div class="highlight">
+                        <p><strong>Function:</strong> Syntax and semantics of information exchange</p>
+                    </div>
+                    
+                    <h3>Responsibilities:</h3>
+                    <ul>
+                        <li><strong>Translation:</strong> Between different data formats</li>
+                        <li><strong>Encryption/Decryption:</strong> Data security</li>
+                        <li><strong>Compression:</strong> Reduce data size</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2>💻 Application Layer (Layer 7)</h2>
+            <div class="highlight">
+                <p><strong>Function:</strong> Network access for applications - closest to end user</p>
+            </div>
+
+            <h3>Services Provided:</h3>
+            <div class="characteristics-grid">
+                <div class="char-box">
+                    <h3>🖥️ Network Virtual Terminal</h3>
+                    <p>Remote login capabilities</p>
+                </div>
+                <div class="char-box">
+                    <h3>📁 File Services</h3>
+                    <p>Transfer, access, and management</p>
+                </div>
+                <div class="char-box">
+                    <h3>📧 Mail Services</h3>
+                    <p>E-mail forwarding and storage</p>
+                </div>
+                <div class="char-box">
+                    <h3>📚 Directory Services</h3>
+                    <p>Distributed database access</p>
+                </div>
+            </div>
+
+            <h2>🔄 Data Flow Summary</h2>
+            <div class="diagram">
+                User Application → Layer 7 → Layer 6 → Layer 5 → Layer 4 → Layer 3 → Layer 2 → Layer 1<br>
+                ↓ (Physical transmission) ↓<br>
+                Layer 1 → Layer 2 → Layer 3 → Layer 4 → Layer 5 → Layer 6 → Layer 7 → User Application
+            </div>
+        </div>
+
+        <!-- Slide 19: TCP/IP Protocol Suite -->
+        <div class="slide">
+            <h1>5. TCP/IP Protocol Suite</h1>
+            
+            <div class="highlight">
+                <p><strong>TCP/IP:</strong> Transmission Control Protocol/Internet Protocol - developed before OSI model, forms foundation of Internet</p>
+            </div>
+
+            <h2>🏗️ TCP/IP vs OSI Layers</h2>
+            <div class="two-column">
+                <div class="topology-box">
+                    <h3>📚 OSI Model (7 Layers)</h3>
+                    <div class="layer-stack">Application</div>
+                    <div class="layer-stack">Presentation</div>
+                    <div class="layer-stack">Session</div>
+                    <div class="layer-stack">Transport</div>
+                    <div class="layer-stack">Network</div>
+                    <div class="layer-stack">Data Link</div>
+                    <div class="layer-stack">Physical</div>
+                </div>
+                <div class="topology-box">
+                    <h3>🌐 TCP/IP Model (4 Layers)</h3>
+                    <div class="layer-stack">Application</div>
+                    <div class="layer-stack">Transport</div>
+                    <div class="layer-stack">Internet</div>
+                    <div class="layer-stack">Host-to-Network</div>
+                </div>
+            </div>
+
+            <h2>🔧 Key Protocols by Layer</h2>
+            
+            <h3>🌐 Internet Layer</h3>
+            <ul>
+                <li><strong>IP (Internet Protocol):</strong> Best-effort, connectionless delivery</li>
+                <li><strong>ARP:</strong> Maps logical to physical addresses</li>
+                <li><strong>RARP:</strong> Maps physical to logical addresses</li>
+                <li><strong>ICMP:</strong> Error reporting and control</li>
+                <li><strong>IGMP:</strong> Multicast group management</li>
+            </ul>
+
+            <h3>🚛 Transport Layer</h3>
+            <div class="characteristics-grid">
+                <div class="char-box">
+                    <h3>UDP</h3>
+                    <p>User Datagram Protocol</p>
+                    <p>Simple, connectionless</p>
+                </div>
+                <div class="char-box">
+                    <h3>TCP</h3>
+                    <p>Transmission Control Protocol</p>
+                    <p>Reliable, connection-oriented</p>
+                </div>
+                <div class="char-box">
+                    <h3>SCTP</h3>
+                    <p>Stream Control Transmission Protocol</p>
+                    <p>Combines UDP and TCP features</p>
+                </div>
+            </div>
+
+            <h2>📊 IP Characteristics</h2>
+            <div class="diagram">
+                IP: Best-Effort Delivery<br>
+                • Unreliable (no guarantees)<br>
+                • Connectionless (no connection setup)<br>
+                • Packets (datagrams) routed independently<br>
+                • Can arrive out of order or be duplicated
+            </div>
+        </div>
+
+        <!-- Slide 20: Addressing -->
+        <div class="slide">
+            <h1>6. Addressing</h1>
+            
+            <div class="highlight">
+                <p><strong>Four Levels of Addresses</strong> are used in TCP/IP networks for complete communication</p>
+            </div>
+
+            <h2>📬 Address Hierarchy</h2>
+            <div style="text-align: center; margin: 20px 0;">
+                <div class="layer-stack">Specific Addresses (Application Layer)</div>
+                <div class="layer-stack">Port Addresses (Transport Layer)</div>
+                <div class="layer-stack">Logical Addresses - IP (Network Layer)</div>
+                <div class="layer-stack">Physical Addresses - MAC (Data Link Layer)</div>
+            </div>
+
+            <h2>🔌 Physical Addresses (Layer 2)</h2>
+            <ul>
+                <li><strong>Also known as:</strong> Link addresses, MAC addresses</li>
+                <li><strong>Scope:</strong> Local network (LAN/WAN)</li>
+                <li><strong>Size:</strong> Varies by network type</li>
+                <li><strong>Examples:</strong> Ethernet (6 bytes), LocalTalk (1 byte)</li>
+                <li><strong>Authority:</strong> Network-specific</li>
+            </ul>
+
+            <h2>🌐 Logical Addresses (Layer 3)</h2>
+            <div class="characteristics-grid">
+                <div class="char-box">
+                    <h3>🎯 Purpose</h3>
+                    <p>Universal addressing independent of physical networks</p>
+                </div>
+                <div class="char-box">
+                    <h3>📏 Size</h3>
+                    <p>32-bit address (IPv4)</p>
+                </div>
+                <div class="char-box">
+                    <h3>🌍 Scope</h3>
+                    <p>Global Internet identification</p>
+                </div>
+                <div class="char-box">
+                    <h3>🔒 Uniqueness</h3>
+                    <p>No two public hosts can have same IP</p>
+                </div>
+            </div>
+
+            <h2>🚪 Port Addresses (Layer 4)</h2>
+            <div class="diagram">
+                Computer A running multiple processes:<br>
+                • Web browser (Port 80)<br>
+                • FTP client (Port 21)<br>
+                • Email client (Port 25)<br>
+                Each process needs unique identifier!
+            </div>
+            
+            <ul>
+                <li><strong>Purpose:</strong> Process-to-process communication</li>
+                <li><strong>Size:</strong> 16 bits (0-65535)</li>
+                <li><strong>Examples:</strong> HTTP (80), FTP (21), SMTP (25)</li>
+            </ul>
+
+            <h2>🎯 Address Usage Example</h2>
+            <div class="highlight">
+                <p><strong>Complete Communication Path:</strong></p>
+                <p>Physical Address → Gets frame to correct machine on local network</p>
+                <p>Logical Address → Gets packet to correct machine on Internet</p>
+                <p>Port Address → Gets data to correct process on machine</p>
+            </div>
+        </div>
+
+        <!-- Slide 21: Summary -->
+        <div class="slide">
+            <h1>Module 1 Summary</h1>
+            
+            <h2>🎯 Key Concepts Covered</h2>
+            
+            <div class="two-column">
+                <div>
+                    <h3>📡 Data Communications</h3>
+                    <ul>
+                        <li>Components: Message, Sender, Receiver, Medium, Protocol</li>
+                        <li>Effectiveness: Delivery, Accuracy, Timeliness, Jitter</li>
+                        <li>Data representation for different media types</li>
+                        <li>Transmission modes: Simplex, Half-duplex, Full-duplex</li>
+                    </ul>
+
+                    <h3>🌐 Network Fundamentals</h3>
+                    <ul>
+                        <li>Distributed processing advantages</li>
+                        <li>Network criteria: Performance, Reliability, Security</li>
+                        <li>Connection types: Point-to-point, Multipoint</li>
+                        <li>Physical topologies: Mesh, Star, Bus, Ring</li>
+                        <li>Network categories: LAN, MAN, WAN, Internetwork</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3>📋 Protocols & Standards</h3>
+                    <ul>
+                        <li>Protocol elements: Syntax, Semantics, Timing</li>
+                        <li>Standards types: De facto vs De jure</li>
+                        <li>Standards organizations: ISO, ITU-T, ANSI, IEEE</li>
+                        <li>Internet standards process: Draft → RFC → Standard</li>
+                    </ul>
+
+                    <h3>🏗️ Reference Models</h3>
+                    <ul>
+                        <li>OSI 7-layer model: Conceptual framework</li>
+                        <li>TCP/IP 4-layer model: Internet foundation</li>
+                        <li>Layer functions and interactions</li>
+                        <li>Data encapsulation/decapsulation process</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2>📬 Addressing Hierarchy</h2>
+            <div class="characteristics-grid">
+                <div class="char-box">
+                    <h3>Physical Address</h3>
+                    <p>Local network identification (MAC)</p>
+                </div>
+                <div class="char-box">
+                    <h3>Logical Address</h3>
+                    <p>Internet-wide identification (IP)</p>
+                </div>
+                <div class="char-box">
+                    <h3>Port Address</h3>
+                    <p>Process identification (TCP/UDP ports)</p>
+                </div>
+                <div class="char-box">
+                    <h3>Specific Address</h3>
+                    <p>Application-specific addressing</p>
+                </div>
+            </div>
+
+            <h2>🎓 Learning Outcomes</h2>
+            <div class="highlight">
+                <p>After completing this module, you should understand:</p>
+                <ul>
+                    <li>How data communication systems work and their components</li>
+                    <li>Different network topologies and their trade-offs</li>
+                    <li>The importance of protocols and standards in networking</li>
+                    <li>How the OSI and TCP/IP models organize network functions</li>
+                    <li>The addressing hierarchy that enables Internet communication</li>
+                </ul>
+            </div>
+
+            <div class="diagram">
+                🎉 Thank you for your attention! 🎉<br>
+                Questions and Discussion Welcome
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">‹ Previous</button>
+            <div class="slide-counter">
+                <span id="currentSlide">1</span> / <span id="totalSlides">21</span>
+            </div>
+            <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next ›</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const indicators = document.querySelectorAll('.indicator');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            // Hide all slides
+            slides.forEach(slide => slide.classList.remove('active'));
+            indicators.forEach(indicator => indicator.classList.remove('active'));
+            
+            // Show current slide
+            slides[index].classList.add('active');
+            indicators[index].classList.add('active');
+            
+            // Update counter
+            document.getElementById('currentSlide').textContent = index + 1;
+            
+            // Update button states
+            document.getElementById('prevBtn').disabled = index === 0;
+            document.getElementById('nextBtn').disabled = index === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            currentSlideIndex += direction;
+            
+            if (currentSlideIndex < 0) {
+                currentSlideIndex = 0;
+            } else if (currentSlideIndex >= totalSlides) {
+                currentSlideIndex = totalSlides - 1;
+            }
+            
+            showSlide(currentSlideIndex);
+        }
+
+        function goToSlide(index) {
+            currentSlideIndex = index;
+            showSlide(currentSlideIndex);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (event.key === 'ArrowRight') {
+                changeSlide(1);
+            }
+        });
+
+        // Touch/swipe navigation for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', function(event) {
+            touchStartX = event.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', function(event) {
+            touchEndX = event.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartX - touchEndX;
+            
+            if (Math.abs(diff) > swipeThreshold) {
+                if (diff > 0) {
+                    // Swiped left - next slide
+                    changeSlide(1);
+                } else {
+                    // Swiped right - previous slide
+                    changeSlide(-1);
+                }
+            }
+        }
+
+        // Initialize
+        document.getElementById('totalSlides').textContent = totalSlides;
+        showSlide(0);
+    </script>
+</body>
+</html>
